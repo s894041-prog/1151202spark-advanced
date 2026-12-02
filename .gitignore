@@ -1,0 +1,13 @@
+﻿# 機密
+.env
+.env.*
+*.local
+secrets.*
+
+# Claude 個人設定
+.claude/
+settings.local.json
+CLAUDE.local.md
+
+# Python
+__pycache__/

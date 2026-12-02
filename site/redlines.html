@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>紅線檢核表（Workspace 版）｜Google Workspace 混合實戰</title>
+<style>
+:root{--bg:#0f172a;--panel:#1e293b;--line:#334155;--text:#e2e8f0;--mute:#94a3b8;--accent:#38bdf8;--accent2:#a78bfa;--warn:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 70px}
+nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.92rem;margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+a{color:var(--accent)} nav a{text-decoration:none}
+h1{color:var(--accent);margin:.2em 0 .3em} h2{color:var(--accent2);margin-top:1.8em;border-bottom:1px solid var(--line);padding-bottom:4px}
+h3{color:var(--accent);margin-top:1.5em}
+blockquote{margin:12px 0;padding:6px 14px;border-left:4px solid var(--warn);background:rgba(251,191,36,.08);color:#fde68a}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top} th{background:var(--panel);color:var(--accent)}
+code{background:var(--panel);padding:1px 6px;border-radius:5px;font-size:.92em}
+.codebox{position:relative;margin:12px 0}
+.codebox pre{margin:0;background:#0b1220;border:1px solid var(--line);border-radius:10px;padding:14px 16px;padding-right:80px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;font-size:.88rem;line-height:1.6}
+.codebox pre code{background:none;padding:0}
+.copy{position:absolute;top:8px;right:8px;background:var(--accent);color:#0f172a;border:0;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer;font-size:.8rem}
+.copy.done{background:#34d399}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:14px 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{display:inline-block;background:var(--accent);color:#0f172a;font-weight:700;padding:10px 18px;border-radius:10px;text-decoration:none}
+.btn.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.mute{color:var(--mute);font-size:.88rem}
+input[type=checkbox]{transform:scale(1.2);margin-right:6px}
+footer{margin-top:40px;color:var(--mute);font-size:.82rem;border-top:1px solid var(--line);padding-top:12px}
+</style></head><body><div class="wrap"><nav><a href="index.html">首頁</a><a href="unit1.html">單元1</a><a href="unit2.html">單元2</a><a href="unit3.html">單元3</a><a href="tools.html">工具串接速查卡</a><a href="redlines.html">紅線檢核表</a><a href="skill.html">Skill 工作流規劃助手</a></nav><h1>紅線檢核表（Workspace 版）</h1>
+<blockquote>
+<p>依據：行政院及所屬機關（構）使用生成式 AI 參考指引（第 2、3、4、5、6、7 點）。延續初階六條，新增 Workspace 專屬風險。</p>
+</blockquote>
+<h2>上雲前</h2>
+<ul>
+<li>[ ] <strong>沒有個資</strong>：學生、家長、同事的姓名、座號、電話、照片、成績、補助／診斷身分</li>
+<li>[ ] <strong>沒有機密</strong>：未公開公文、密件、公文文號細節</li>
+<li>[ ] <strong>沒有帳密金鑰</strong>：校務系統、信箱、API Key</li>
+<li>[ ] <strong>表單只收必要欄位</strong>：不收身分證字號、生日、住址；收集前先想「為什麼需要這欄」</li>
+</ul>
+<h2>共用與送出</h2>
+<ul>
+<li>[ ] <strong>共用權限最小化</strong>：預設「限制」；需要分享用「檢視者」。<strong>不要</strong>設「知道連結的任何人可編輯」</li>
+<li>[ ] <strong>不自動寄出</strong>：Gmail 只產生草稿，按送出的是人</li>
+<li>[ ] <strong>地圖不標住家</strong>：我的地圖不放學生或同事住家位置</li>
+<li>[ ] <strong>照片與肖像</strong>：課堂只用無人臉、已取得同意的素材；對外公開前確認同意書</li>
+</ul>
+<h2>產出品質</h2>
+<ul>
+<li>[ ] <strong>數字已核對</strong>：人數、金額、日期，與原始表格逐項對過</li>
+<li>[ ] <strong>價格與時間已查證</strong>：票價、開放時間、車程回官網或地圖確認，註明查證日期</li>
+<li>[ ] <strong>沒有誇大</strong>：新聞稿沒有「效果顯著」這類沒有數據支持的說法</li>
+<li>[ ] <strong>已加揭露</strong>：對外成品加註「部分內容由生成式 AI 協助產生，經承辦人審閱」</li>
+</ul>
+<h2>抓錯挑戰（每單元至少找 2 個）</h2>
+<ol>
+<li>幻覺：編造的數字、地點、連結</li>
+<li>計算：總和、平均、人數與實際列數不符</li>
+<li>一致性：前後文日期、人數互相矛盾</li>
+<li>合規：語氣太像官方定案、漏掉人工審閱提醒</li>
+</ol><footer>本網頁與教材部分內容由生成式 AI 協助產生，經講師審閱｜全程僅使用公開資料與虛構測試素材，不含任何個人資料或機密文書。</footer></div><script>
+document.querySelectorAll('.codebox').forEach(b=>{
+  const btn=b.querySelector('.copy'),code=b.querySelector('code');
+  btn.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(code.innerText)}catch(e){
+      const r=document.createRange();r.selectNodeContents(code);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();}
+    btn.textContent='已複製 ✓';btn.classList.add('done');
+    setTimeout(()=>{btn.textContent='複製';btn.classList.remove('done')},1600);
+  });
+});
+</script></body></html>

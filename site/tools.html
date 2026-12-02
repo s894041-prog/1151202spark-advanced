@@ -1,0 +1,138 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>工具串接速查卡｜Google Workspace 混合實戰</title>
+<style>
+:root{--bg:#0f172a;--panel:#1e293b;--line:#334155;--text:#e2e8f0;--mute:#94a3b8;--accent:#38bdf8;--accent2:#a78bfa;--warn:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 70px}
+nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.92rem;margin-bottom:22px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+a{color:var(--accent)} nav a{text-decoration:none}
+h1{color:var(--accent);margin:.2em 0 .3em} h2{color:var(--accent2);margin-top:1.8em;border-bottom:1px solid var(--line);padding-bottom:4px}
+h3{color:var(--accent);margin-top:1.5em}
+blockquote{margin:12px 0;padding:6px 14px;border-left:4px solid var(--warn);background:rgba(251,191,36,.08);color:#fde68a}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:12px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top} th{background:var(--panel);color:var(--accent)}
+code{background:var(--panel);padding:1px 6px;border-radius:5px;font-size:.92em}
+.codebox{position:relative;margin:12px 0}
+.codebox pre{margin:0;background:#0b1220;border:1px solid var(--line);border-radius:10px;padding:14px 16px;padding-right:80px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;font-size:.88rem;line-height:1.6}
+.codebox pre code{background:none;padding:0}
+.copy{position:absolute;top:8px;right:8px;background:var(--accent);color:#0f172a;border:0;border-radius:8px;padding:6px 12px;font-weight:700;cursor:pointer;font-size:.8rem}
+.copy.done{background:#34d399}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:14px 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.btn{display:inline-block;background:var(--accent);color:#0f172a;font-weight:700;padding:10px 18px;border-radius:10px;text-decoration:none}
+.btn.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.mute{color:var(--mute);font-size:.88rem}
+input[type=checkbox]{transform:scale(1.2);margin-right:6px}
+footer{margin-top:40px;color:var(--mute);font-size:.82rem;border-top:1px solid var(--line);padding-top:12px}
+</style></head><body><div class="wrap"><nav><a href="index.html">首頁</a><a href="unit1.html">單元1</a><a href="unit2.html">單元2</a><a href="unit3.html">單元3</a><a href="tools.html">工具串接速查卡</a><a href="redlines.html">紅線檢核表</a><a href="skill.html">Skill 工作流規劃助手</a></nav><h1>工具串接速查卡</h1>
+<blockquote>
+<p>每個 Google 工具「吃什麼、吐什麼」，以及怎麼接到下一個。功能常更新，介面名稱以上課當天為準。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>能吃進來</th>
+<th>能吐出去</th>
+<th>常見接法</th>
+<th>Gemini 能幫什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>表單</strong></td>
+<td>題目設計</td>
+<td>回覆資料</td>
+<td>回覆 → 連結到試算表（回覆頁籤「連結到試算表」）</td>
+<td>依描述生成題目</td>
+</tr>
+<tr>
+<td><strong>試算表</strong></td>
+<td>表單回覆、CSV、手動輸入</td>
+<td>統計、圖表、清單</td>
+<td>資料 → 文件／簡報／Gmail 合併</td>
+<td>側邊欄分析資料、寫公式、建圖表</td>
+</tr>
+<tr>
+<td><strong>文件</strong></td>
+<td>文字、試算表圖表／表格、地圖連結</td>
+<td>手冊、企劃書、新聞稿</td>
+<td>文件 → 簡報／Gmail 草稿</td>
+<td>起草、改寫語氣、摘要</td>
+</tr>
+<tr>
+<td><strong>簡報</strong></td>
+<td>文件大綱、相簿照片、試算表圖表</td>
+<td>簡報、可轉 Vids</td>
+<td>簡報 → Vids</td>
+<td>生成投影片、配圖、重寫內容</td>
+</tr>
+<tr>
+<td><strong>Vids</strong></td>
+<td>簡報、腳本、素材</td>
+<td>短片</td>
+<td>影片 → 雲端硬碟／連結分享</td>
+<td>腳本、AI 旁白、場景</td>
+</tr>
+<tr>
+<td><strong>Gmail</strong></td>
+<td>文字、附件、雲端硬碟連結</td>
+<td>郵件草稿</td>
+<td>草稿由人按送出</td>
+<td>擬信、潤飾、回覆建議</td>
+</tr>
+<tr>
+<td><strong>日曆</strong></td>
+<td>活動資訊</td>
+<td>活動、邀請、會議連結</td>
+<td>日曆活動 → 手冊、信件</td>
+<td>協助排時間</td>
+</tr>
+<tr>
+<td><strong>地圖／我的地圖</strong></td>
+<td>地點清單</td>
+<td>路線、標點、分享連結</td>
+<td>連結 → 文件、簡報</td>
+<td>景點與路線構想（距離與時間要核對）</td>
+</tr>
+<tr>
+<td><strong>旅遊</strong></td>
+<td>目的地、日期</td>
+<td>行程構想</td>
+<td>構想 → 我的地圖、預算表</td>
+<td>行程建議</td>
+</tr>
+<tr>
+<td><strong>相簿</strong></td>
+<td>照片</td>
+<td>相簿、搜尋結果</td>
+<td>相簿 → 簡報、Vids</td>
+<td>搜尋照片、整理</td>
+</tr>
+<tr>
+<td><strong>雲端硬碟</strong></td>
+<td>所有檔案</td>
+<td>共用連結</td>
+<td>權限設定決定誰看得到</td>
+<td>摘要與搜尋檔案</td>
+</tr>
+</tbody>
+</table>
+<h2>接力三問（動手前先問自己）</h2>
+<ol>
+<li><strong>資料從哪來？</strong> 是假資料／公開資料嗎？</li>
+<li><strong>在哪裡整理？</strong> 哪個工具最適合處理這一步？</li>
+<li><strong>成品給誰、怎麼送出？</strong> 是草稿嗎？誰按送出？</li>
+</ol><footer>本網頁與教材部分內容由生成式 AI 協助產生，經講師審閱｜全程僅使用公開資料與虛構測試素材，不含任何個人資料或機密文書。</footer></div><script>
+document.querySelectorAll('.codebox').forEach(b=>{
+  const btn=b.querySelector('.copy'),code=b.querySelector('code');
+  btn.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(code.innerText)}catch(e){
+      const r=document.createRange();r.selectNodeContents(code);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();}
+    btn.textContent='已複製 ✓';btn.classList.add('done');
+    setTimeout(()=>{btn.textContent='複製';btn.classList.remove('done')},1600);
+  });
+});
+</script></body></html>

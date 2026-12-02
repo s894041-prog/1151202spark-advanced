@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Google Workspace 混合實戰｜Gemini 進階工作坊</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css" />
+<style>
+:root{--r-main-font:"Noto Sans TC","Microsoft JhengHei",sans-serif;--r-heading-font:"Noto Sans TC","Microsoft JhengHei",sans-serif;--accent:#38bdf8;--accent2:#a78bfa;--warn:#fbbf24;--danger:#f87171;--ok:#34d399}
+.reveal{font-size:28px}
+.reveal h1,.reveal h2,.reveal h3{text-transform:none;letter-spacing:.02em}
+.reveal h1{font-size:1.9em;color:var(--accent)}
+.reveal h2{font-size:1.4em;color:var(--accent);margin-bottom:.6em}
+.reveal h3{font-size:1.05em;color:var(--accent2)}
+.reveal table{font-size:.72em;width:100%;border-collapse:collapse}
+.reveal th,.reveal td{border:1px solid #334155;padding:9px 12px;text-align:left}
+.reveal th{background:#1e293b;color:var(--accent)}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;text-align:left}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:left}
+.card{background:rgba(30,41,59,.85);border:1px solid #334155;border-radius:12px;padding:14px 18px;font-size:.78em}
+.card.danger{border-color:var(--danger)}
+.flow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;font-size:.62em}
+.flow span.n{background:#1e293b;border:1px solid var(--accent);border-radius:10px;padding:8px 12px}
+.flow span.a{color:var(--accent)}
+.reveal ul,.reveal ol{font-size:.85em}
+.reveal li{margin-bottom:.35em}
+.foot{position:fixed;bottom:8px;left:0;right:0;text-align:center;font-size:12px;color:#94a3b8;z-index:30}
+.mute{color:#94a3b8;font-size:.7em}
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+<h1>Google Workspace 混合實戰</h1>
+<p style="color:#a78bfa">從「單點交辦」到「多工具接力」</p>
+<p class="mute">表單 × 試算表 × 文件 × 簡報 × 地圖 × Gmail × 日曆 × Vids × 旅遊 × 相簿 × Gemini</p>
+</section>
+
+<section>
+<h2>今天的三個實戰單元</h2>
+<div class="grid-3">
+<div class="card"><h3>單元 1</h3><b>活動報名一條龍</b><br>表單 → 試算表 → 文件 → Gmail 草稿 → 日曆</div>
+<div class="card"><h3>單元 2</h3><b>校外教學規劃</b><br>Gemini／旅遊 → 我的地圖 → 預算表 → 企劃書</div>
+<div class="card"><h3>單元 3</h3><b>成果發表三件套</b><br>新聞稿 → 簡報 → Vids 短片 → 分享草稿</div>
+</div>
+<p class="mute">課程網站與範本：用「建立副本」一鍵複製，跟著做就好</p>
+</section>
+
+<section>
+<h2>初階 vs 進階</h2>
+<table>
+<tr><th></th><th>初階</th><th>進階（今天）</th></tr>
+<tr><td>核心問題</td><td>怎麼把工作交辦給 AI？</td><td>怎麼讓多個工具接力完成一件事？</td></tr>
+<tr><td>工具</td><td>Gemini 任務單點</td><td>十多個 Google 工具混用</td></tr>
+<tr><td>帶走</td><td>任務規格書、Skill</td><td>可重複使用的「工作流」</td></tr>
+</table>
+</section>
+
+<section>
+<h2>先畫「資料流地圖」</h2>
+<div class="flow">
+<span class="n">來源<br>資料從哪來？</span><span class="a">→</span>
+<span class="n">整理<br>在哪個工具處理？</span><span class="a">→</span>
+<span class="n">成品<br>變成什麼？</span><span class="a">→</span>
+<span class="n">送出<br>誰按送出？</span>
+</div>
+<p style="font-size:.8em">動手前先問三件事：<br>① 資料是假資料／公開資料嗎？ ② 哪個工具最適合這一步？ ③ 成品是草稿嗎？</p>
+</section>
+
+<section>
+<h2>每個單元的節奏</h2>
+<ol>
+<li><b>分步跟做</b>：每個工具各用一次側邊欄 Gemini，看懂資料怎麼傳</li>
+<li><b>一次跑</b>：用 Gemini 任務（Spark）把同一條流程一次交辦</li>
+<li><b>比一比</b>：兩邊的結果哪個比較可信？</li>
+<li><b>抓錯挑戰</b>：每單元至少找出 2 個 AI 的錯</li>
+</ol>
+</section>
+
+<section>
+<h2>四要素指令（延續初階）</h2>
+<pre style="font-size:.6em;background:#0f172a;border:1px solid #334155;border-radius:10px;padding:16px;text-align:left"><code>【觸發時機】何時執行
+【任務範圍】讀哪些資料、不准碰什麼
+【輸出格式】表格？文件？草稿？
+【煞車條件】缺資料或要對外送出時，先停下來問我</code></pre>
+</section>
+
+<section>
+<section>
+<h2>單元 1｜活動報名一條龍</h2>
+<div class="flow">
+<span class="n">表單</span><span class="a">→</span><span class="n">試算表</span><span class="a">→</span><span class="n">文件</span><span class="a">→</span><span class="n">Gmail 草稿</span><span class="a">→</span><span class="n">日曆</span>
+</div>
+<ul><li>試算表 Gemini：統計人數、餐點、接駁</li><li>文件 Gemini：填好研習手冊</li><li>只存草稿，不按送出</li></ul>
+</section>
+<section>
+<h3>🔍 抓錯重點</h3>
+<div class="card danger">資料裡藏了：<b>1 筆重複報名、1 筆餐點空白、1 筆信箱格式錯誤</b><br>Gemini 的總人數，跟 <code>=COUNTA()</code> 一致嗎？</div>
+</section>
+</section>
+
+<section>
+<section>
+<h2>單元 2｜校外教學規劃</h2>
+<div class="flow">
+<span class="n">Gemini／旅遊</span><span class="a">→</span><span class="n">我的地圖</span><span class="a">→</span><span class="n">預算表</span><span class="a">→</span><span class="n">企劃書</span>
+</div>
+<ul><li>我的地圖：標場館、路線、雨天備案</li><li>預算表：公式自動算每人分攤</li></ul>
+</section>
+<section>
+<h3>🔍 抓錯重點</h3>
+<div class="card danger">AI 給的票價、開放時間會過期 → <b>一定回官網查證</b><br>預算表人數改了，所有「數量」有跟著變嗎？</div>
+</section>
+</section>
+
+<section>
+<section>
+<h2>單元 3｜成果發表三件套</h2>
+<div class="flow">
+<span class="n">活動紀錄</span><span class="a">→</span><span class="n">新聞稿</span><span class="a">→</span><span class="n">簡報</span><span class="a">→</span><span class="n">Vids</span>
+</div>
+<ul><li>相簿搜尋，快速挑照片</li><li>Vids：簡報變 60 秒短片</li></ul>
+</section>
+<section>
+<h3>🔍 抓錯重點</h3>
+<div class="card danger">活動紀錄裡<b>人數前後不一致</b>：Gemini 會發現，還是默默挑一個？<br>Vids 旁白有沒有念錯字、念錯數字？</div>
+</section>
+</section>
+
+<section>
+<h2>Workspace 專屬紅線</h2>
+<div class="grid-2">
+<div class="card danger">❌ 表單收身分證、生日、住址<br>❌ 共用設「任何人可編輯」<br>❌ 地圖標學生住家</div>
+<div class="card">✅ 只收必要欄位<br>✅ 分享用「檢視者」<br>✅ Gmail 只存草稿<br>✅ 照片無人臉、已同意<br>✅ 對外成品加 AI 揭露</div>
+</div>
+</section>
+
+<section>
+<h2>把工作流打包成 Skill</h2>
+<p>工作流做順之後，用 <code>SKILL_工作流範本.md</code> 打包：</p>
+<ul><li>輸入變數（目標、資料、成品、對象）</li><li>資料流地圖 + 每站指令</li><li>抓錯點與紅線清單</li></ul>
+<p class="mute">回學校後，換個活動套同一份 Skill 就能重用</p>
+</section>
+
+<section>
+<h2>分享與帶走</h2>
+<ul><li>各組展示一條自己的工作流（2 分鐘）</li><li>分享：哪一步最省時間？AI 在哪裡錯得最離譜？</li><li>帶走：範本副本＋Skill＋紅線檢核表</li></ul>
+</section>
+
+<section>
+<h2>謝謝</h2>
+<p class="mute">本簡報部分內容由生成式 AI 協助產生，經講師審閱。全程僅使用公開資料與虛構測試素材。</p>
+</section>
+
+</div></div>
+<div class="foot">部分內容由生成式 AI 協助產生，經講師審閱</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>Reveal.initialize({hash:true,slideNumber:'c/t',transition:'slide',width:1280,height:720});</script>
+</body>
+</html>

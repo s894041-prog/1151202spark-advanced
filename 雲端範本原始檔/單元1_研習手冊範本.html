@@ -1,0 +1,24 @@
+<html><head><meta charset='utf-8'><style>body{font-family:'Noto Sans TC',sans-serif}h1{color:#1a56db}h2{color:#334155}
+table{border-collapse:collapse}td,th{border:1px solid #94a3b8;padding:6px 10px}th{background:#e2e8f0}
+.note{color:#64748b;font-size:10pt}</style></head><body><h1>【範本】教師 AI 研習手冊</h1>
+<p class='note'>使用方式：建立副本後，打開右側 Gemini，請它讀取你的「研習報名回覆」試算表，把 {{ }} 的地方填好。</p>
+<h2>一、活動資訊</h2>
+<table><tr><th>項目</th><th>內容</th></tr>
+<tr><td>研習名稱</td><td>{{研習名稱}}</td></tr>
+<tr><td>日期時間</td><td>{{日期}}　{{時間}}</td></tr>
+<tr><td>地點</td><td>{{地點}}</td></tr>
+<tr><td>講師</td><td>{{講師}}</td></tr>
+<tr><td>報名人數</td><td>{{總人數}} 人（葷 {{葷}}／素 {{素}}／不用餐 {{不用餐}}）</td></tr>
+<tr><td>需要接駁</td><td>{{接駁人數}} 人</td></tr></table>
+<h2>二、議程</h2>
+<table><tr><th>時間</th><th>內容</th><th>負責</th></tr>
+<tr><td>13:20–13:30</td><td>報到</td><td>教學組</td></tr>
+<tr><td>13:30–15:00</td><td>{{主題一}}</td><td>{{講師}}</td></tr>
+<tr><td>15:00–15:10</td><td>休息</td><td></td></tr>
+<tr><td>15:10–16:20</td><td>{{主題二}}</td><td>{{講師}}</td></tr>
+<tr><td>16:20–16:30</td><td>回饋表單與賦歸</td><td>教學組</td></tr></table>
+<h2>三、學員想問講師的問題（Gemini 歸納）</h2>
+<p>{{把試算表「想問講師的問題」歸納成 3–5 類}}</p>
+<h2>四、注意事項</h2>
+<ul><li>請攜帶已登入 Google 帳號的筆電。</li><li>研習時數以研習系統登錄為準。</li></ul>
+<p class='note'>本範本為課程練習用，所有人名、學校、信箱皆為虛構；部分內容由生成式 AI 協助產生，經講師審閱。</p></body></html>
