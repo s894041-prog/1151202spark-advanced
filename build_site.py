@@ -32,7 +32,10 @@ OTHER = [
     ("tools", "工具串接速查卡", "工具串接速查卡.md"),
     ("redlines", "紅線檢核表（Workspace 版）", "紅線檢核表_Workspace版.md"),
     ("skill", "Skill：工作流規劃助手", "skills/SKILL_工作流範本.md"),
+    ("form", "表單題目設計", "單元1_活動報名/表單題目設計.md"),
 ]
+# md 檔名 → 網站頁面（讓文內相對連結點得開）
+MD_TO_PAGE = {"表單題目設計.md": "form.html", "操作步驟.md": "unit1.html"}
 
 CSS = """
 :root{--bg:#0f172a;--panel:#1e293b;--line:#334155;--text:#e2e8f0;--mute:#94a3b8;--accent:#38bdf8;--accent2:#a78bfa;--warn:#fbbf24}
@@ -76,12 +79,14 @@ FOOT = "<footer>本網頁與教材部分內容由生成式 AI 協助產生，經
 
 def nav():
     items = [("index.html", "首頁")] + [(f"unit{n}.html", f"單元{n}") for n, *_ in UNITS] + \
-            [(f"{k}.html", t.split("（")[0].replace("Skill：", "Skill ")) for k, t, _ in OTHER]
+            [(f"{k}.html", t.split("（")[0].replace("Skill：", "Skill ")) for k, t, _ in OTHER if k != "form"]
     return "<nav>" + "".join(f'<a href="{h}">{t}</a>' for h, t in items) + "</nav>"
 
 def render_md(text):
     # 去掉 md 最前面的 H1（頁面自己放標題）以外維持原樣
-    html = markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists"])
+    html = markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists", "attr_list"])
+    for md_name, page_name in MD_TO_PAGE.items():
+        html = html.replace(f'href="{md_name}"', f'href="{page_name}"')
     # 程式碼區塊加複製按鈕
     html = re.sub(r"<pre><code([^>]*)>(.*?)</code></pre>",
                   r'<div class="codebox"><button class="copy">複製</button><pre><code\1>\2</code></pre></div>',
