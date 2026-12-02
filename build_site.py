@@ -132,9 +132,9 @@ home = f"""<h1>Google Workspace 混合實戰</h1>
 <p class="mute">Gemini 進階課程｜表單 × 試算表 × 文件 × 簡報 × 地圖 × Gmail × 日曆 × Vids × 旅遊 × 相簿</p>
 <div class="card"><b>每個單元的節奏</b>
 <ol><li><b>畫資料流地圖</b>：來源 → 整理 → 成品 → 送出</li>
-<li><b>分步跟做</b>：每個工具各用一次側邊欄 Gemini</li>
-<li><b>一次跑</b>：用 Gemini 任務（Spark）把同一條流程一次交辦，和分步結果比一比</li>
-<li><b>抓錯挑戰</b>：每單元至少找出 2 個 AI 的錯</li></ol></div>
+<li><b>分步跟做</b>：同一個 Gemini 對話，一句一句交辦、接力</li>
+<li><b>一次跑</b>：新開對話，把整條流程合成一句話，和分步結果比一比</li>
+<li><b>抓錯挑戰</b>：每單元至少找出 2 個 AI 的錯</li></ol><p class="mute">整堂課只用一個視窗：gemini.google.com。試算表、文件、Gmail 是「看成果、檢查」的地方。</p></div>
 <div class="grid">{cards}</div>
 <div class="card"><b>課堂守則</b>
 <ul><li>只用假資料與公開資料；不貼學生、家長、同事真實資料</li>

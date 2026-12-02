@@ -30,65 +30,72 @@ footer{margin-top:40px;color:var(--mute);font-size:.82rem;border-top:1px solid v
 <blockquote>
 <p>部分內容由生成式 AI 協助產生，經講師審閱。全程使用假資料。</p>
 </blockquote>
+<h2>這堂課只用一個視窗：Gemini 主頁</h2>
+<p>整堂課你只需要記住一件事：<strong>在同一個 Gemini 對話裡，一句一句交辦，讓它去跑各個 Google 工具。</strong>
+試算表、文件、Gmail、日曆是「看成果、檢查」的地方，不是下指令的地方。</p>
 <h2>資料流地圖</h2>
-<div class="codebox"><button class="copy">複製</button><pre><code class="language-text">表單（報名）→ 試算表（統計）→ 文件（研習手冊）→ Gmail（確認信草稿）→ 日曆（活動）→ 表單（回饋）
+<div class="codebox"><button class="copy">複製</button><pre><code class="language-text">表單（報名）→ 試算表（資料）→ Gemini 統計 → 研習手冊 → Gmail 確認信草稿 → 日曆活動
 </code></pre></div>
-<h2>準備（2 分鐘）</h2>
+<h2>準備（3 分鐘）</h2>
 <ol>
-<li>建立副本：<strong>研習報名回覆（假資料）試算表</strong>、<strong>研習手冊範本文件</strong></li>
-<li>在試算表右上角確認能開啟 Gemini 側邊欄（Gemini 圖示）</li>
+<li>建立副本：<strong>研習報名回覆（假資料）試算表</strong>、<strong>研習手冊範本文件</strong>（用本頁上方按鈕）</li>
+<li>開 <a target="_blank" rel="noopener" href="https://gemini.google.com">gemini.google.com</a>，按「新對話」</li>
+<li>在輸入框打一個 <code>@</code>，看看有沒有「Google 雲端硬碟／試算表／文件／Gmail／日曆」這些選項</li>
 </ol>
+<blockquote>
+<p>⚠️ 如果 <code>@</code> 找不到這些選項，到 Gemini 設定的「應用程式（Apps）」把 Google Workspace 開起來。還是不行也沒關係：每個指令後面都有「備案」——把資料複製貼進對話框就好（全是假資料，可以貼）。</p>
+</blockquote>
 <hr />
-<h2>分步跟做</h2>
-<h3>步驟 1｜表單：建立報名表（5 分，重點不在這步，快速帶過）</h3>
+<h2>分步跟做（都在同一個 Gemini 對話裡）</h2>
+<h3>步驟 1｜建立報名表（5 分，重點不在這步，快速帶過）</h3>
 <p><strong>兩種做法，二選一：</strong></p>
 <ul>
 <li><strong>A 自己打</strong>：照 <a href="form.html">表單題目設計</a> 在 Google 表單一題一題建（約 3–5 分鐘）</li>
 <li><strong>B 用 Apps Script 一鍵建</strong>：貼一段程式碼、按「執行」就好，不用看懂程式。<a href="#appendix">→ 跳到附錄看作法</a></li>
 </ul>
-<p>建好之後，請 Gemini 幫你檢查題目設計：</p>
-<div class="codebox"><button class="copy">複製</button><pre><code class="language-text">我要辦一場校內教師 AI 研習，請幫我設計報名表題目。
-【範圍】只收：姓名、服務學校、電子郵件、職務、餐點（葷／素／不用餐）、是否需要接駁、想問講師的問題。
-【輸出】列成題目清單，標明題型與是否必填。
-【煞車】不要收身分證字號、生日、住址等多餘個資；如果你覺得有欄位不必要，請直接指出。
+<p>建好後，表單的「回覆」頁籤可連結到試算表——<strong>資料就這樣流進下一站</strong>。今天為了省時間，我們直接用已經有 30 筆假資料的試算表副本。</p>
+<h3>步驟 2｜讓 Gemini 讀試算表並統計（8 分）</h3>
+<p>在 Gemini 輸入框打 <code>@</code>，選你的試算表副本，再貼上：</p>
+<div class="codebox"><button class="copy">複製</button><pre><code class="language-text">請讀這份「研習報名回覆（假資料）」，幫我統計：總報名人數、各餐點（葷食／素食／不用餐）人數、需要接駁的人數、各服務學校的報名人數。用表格呈現。
 </code></pre></div>
-<p>✅ 重點：表單是「資料的入口」，欄位越少越安全。</p>
-<h3>步驟 2｜試算表：統計報名資料（12 分）</h3>
-<p>在副本試算表打開右側 Gemini，依序貼上：</p>
-<div class="codebox"><button class="copy">複製</button><pre><code class="language-text">請統計這份報名資料：總報名人數、各餐點（葷食／素食／不用餐）人數、需要接駁的人數、各服務學校的報名人數。把結果用一個新的「統計」工作表整理成表格。
-</code></pre></div>
+<p>備案：到試算表按 Ctrl+A、Ctrl+C，貼進對話框，前面加上「以下是報名資料：」。</p>
+<p>🔍 <strong>去試算表檢查</strong>：在空白儲存格輸入 <code>=COUNTA(B2:B)</code>，和 Gemini 說的總人數對一對。</p>
+<h3>步驟 3｜讓 Gemini 抓資料問題（5 分）</h3>
+<p>同一個對話繼續打：</p>
 <div class="codebox"><button class="copy">複製</button><pre><code class="language-text">檢查這份資料有沒有問題：重複報名、餐點欄位空白、電子郵件格式不對。列出是第幾列、什麼問題，先不要修改資料。
 </code></pre></div>
+<p>🔍 <strong>抓錯</strong>：資料裡埋了 <strong>1 筆重複報名、1 筆餐點空白、1 筆信箱格式錯誤</strong>，Gemini 抓到幾個？它說的列數，你去試算表真的找得到嗎？</p>
+<h3>步驟 4｜歸納學員問題（3 分）</h3>
 <div class="codebox"><button class="copy">複製</button><pre><code class="language-text">把「想問講師的問題」欄位歸納成 3–5 個類別，每類寫一句總結並附上有幾人提問。
 </code></pre></div>
-<p>🔍 <strong>抓錯</strong>：Gemini 算的總人數，要和你自己用 <code>=COUNTA(B2:B)</code> 算的比一比；重複報名有沒有被算兩次？</p>
-<h3>步驟 3｜文件：產出研習手冊（10 分）</h3>
-<p>打開研習手冊範本副本，開 Gemini 側邊欄：</p>
-<div class="codebox"><button class="copy">複製</button><pre><code class="language-text">請根據我貼的資訊，把這份手冊裡 {{ }} 的欄位填好：
-研習名稱：校內 AI 教學實作研習；日期 115 年 12 月 18 日（五）13:30；地點：視聽教室；講師：示範講師；
+<h3>步驟 5｜產出研習手冊（8 分）</h3>
+<div class="codebox"><button class="copy">複製</button><pre><code class="language-text">請依照下面資訊，寫出一份研習手冊內容，結構包含：活動資訊表、議程、學員想問的問題（用上一步的歸納）、注意事項。
+研習名稱：校內 AI 教學實作研習；日期：115 年 12 月 18 日（五）13:30；地點：視聽教室；講師：示範講師；
 主題一：Gemini 入門與提示詞；主題二：Workspace 工具串接。
-報名統計請使用我貼的數字（人數見下），不要自己推算：
-總人數＝（貼上步驟 2 的結果）
-【煞車】缺少的資訊請保留 {{ }}，不要自行捏造。
+報名人數與餐點請直接使用上面統計過的數字，不要重新推算。
+【煞車】缺少的資訊請標「待補」，不要編造。
 </code></pre></div>
-<h3>步驟 4｜Gmail：確認信「草稿」（8 分）</h3>
-<p>開新郵件，用 Gemini「幫我寫」：</p>
-<div class="codebox"><button class="copy">複製</button><pre><code class="language-text">幫我寫一封報名確認信草稿給參加研習的老師，語氣親切簡潔，包含：日期時間、地點、請攜帶筆電、餐點已登記。落款：教學組。
+<p>把產出的內容貼進你的<strong>研習手冊範本副本</strong>（或用回答下方的「匯出到 Google 文件」）。
+🔍 <strong>去文件檢查</strong>：手冊裡的人數，和步驟 2 的統計一致嗎？</p>
+<h3>步驟 6｜Gmail 確認信草稿（4 分）</h3>
+<div class="codebox"><button class="copy">複製</button><pre><code class="language-text">幫我寫一封報名確認信給參加研習的老師，語氣親切簡潔，包含日期時間、地點、請攜帶筆電、餐點已登記。落款：教學組。請直接建立成 Gmail 草稿。
 </code></pre></div>
-<p>⚠️ <strong>只存成草稿，不要按送出。</strong> 收件人請留空或用你自己的信箱。</p>
-<h3>步驟 5｜日曆：建立活動（3 分）</h3>
-<p>在 Google 日曆建立「校內 AI 研習」，填日期時間與地點，把手冊文件連結貼進說明欄。</p>
-<h3>步驟 6｜回饋表單（5 分）</h3>
-<p>用 Gemini 或手動建立會後回饋表（題目見 <a href="form.html">表單題目設計.md</a>），並想想：回覆進來後，要怎麼接回試算表？</p>
+<p>備案：把信件內容貼到 Gmail 新郵件，<strong>存成草稿</strong>。
+⚠️ <strong>只存草稿，不要按送出</strong>；收件人留空或填自己。</p>
+<h3>步驟 7｜日曆活動（3 分）</h3>
+<div class="codebox"><button class="copy">複製</button><pre><code class="language-text">請幫我在 Google 日曆建立一個活動：115 年 12 月 18 日 13:30–16:30，標題「校內 AI 教學實作研習」，地點視聽教室。建立前先讓我確認。
+</code></pre></div>
+<p>備案：直接到日曆手動新增。
+🔍 <strong>去日曆檢查</strong>：日期、星期、時間對嗎？</p>
 <hr />
-<h2>一次跑：用 Gemini 任務（Spark）一次交辦（5 分）</h2>
-<p>開 Gemini 任務，貼上（把括號換成你副本的名稱）：</p>
+<h2>一次跑：把整條流程合成一句話（5 分）</h2>
+<p>開一個<strong>新的 Gemini 對話</strong>，把前面七步合成一個任務：</p>
 <div class="codebox"><button class="copy">複製</button><pre><code class="language-text">【觸發時機】立即執行一次
-【任務範圍】讀取我雲端硬碟中的「單元1_研習報名回覆（假資料）範本 副本」。
-【輸出格式】1. 統計報名人數、各餐點人數、接駁人數。2. 列出有問題的資料列（重複、空白、信箱格式）。3. 擬一封報名確認信草稿。請把結果整理成一份新的 Google 文件。
-【煞車條件】只產生草稿與文件，不要寄出任何信件；資料有疑義時標註出來，不要自行修正。
+【任務範圍】讀取我的「研習報名回覆（假資料）範本 副本」（用 @ 選取，或下面貼上資料）。
+【輸出格式】1. 統計總人數、各餐點人數、接駁人數。2. 列出有問題的資料列（重複、空白、信箱格式）。3. 擬一封報名確認信草稿。全部整理成一份清楚的結果。
+【煞車條件】只產生草稿與文字，不要寄出任何信件；資料有疑義請標註，不要自行修正。
 </code></pre></div>
-<p><strong>比較</strong>：Spark 一次跑出來的結果，和你分步做的有什麼不同？哪一邊的數字比較可信？</p>
+<p><strong>比較</strong>：一次跑出來的結果，和你分步做的有什麼不同？哪一邊的數字比較可信？哪一邊比較省時間？</p>
 <hr />
 <h2>抓錯紀錄</h2>
 <table>
@@ -116,7 +123,7 @@ footer{margin-top:40px;color:var(--mute);font-size:.82rem;border-top:1px solid v
 </tbody>
 </table>
 <blockquote>
-<p>提示：資料裡埋了 <strong>1 筆重複報名、1 筆餐點空白、1 筆信箱格式錯誤</strong>。看看 AI 抓到幾個？</p>
+<p>提示：看看 Gemini 抓到幾個埋好的錯？有沒有「抓到但說錯列數」或「該抓卻沒抓」？</p>
 </blockquote>
 <hr />
 <h2 id="appendix">附錄：GAS 一鍵建表單（選用）</h2>

@@ -1,7 +1,7 @@
 # agents.md – 專案藍圖（1151202spark進階實用：Google Workspace 混合實戰）
 
 ## 專案目標
-承接初階（1151125spark），設計 3 小時進階工作坊：三個實戰單元（活動報名／校外教學／成果發表），用 Google Workspace 多工具接力；每單元「先分步、再用 Gemini 任務（Spark）一次跑」。
+承接初階（1151125spark），設計 3 小時進階工作坊：三個實戰單元（活動報名／校外教學／成果發表），用 Google Workspace 多工具接力；每單元「先分步、再一次跑」，全程在 Gemini 主頁單一視窗（以 `@` 連 Google 工具），不在各工具側邊欄與 Gemini 任務間切換（2026-12-02 試作後改）。
 
 ## 已定案
 - 學員用個人 Gmail（已購 Google AI Pro）；3 小時一次上完
