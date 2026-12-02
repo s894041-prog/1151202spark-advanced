@@ -40,8 +40,11 @@ footer{margin-top:40px;color:var(--mute);font-size:.82rem;border-top:1px solid v
 </ol>
 <hr />
 <h2>分步跟做</h2>
-<h3>步驟 1｜表單：看報名表怎麼設計（5 分）</h3>
-<p>打開講師示範的報名表，看題目設計。接著請 Gemini 幫你改良：</p>
+<h3>步驟 1｜表單：建立報名表（5 分，重點不在這步，快速帶過）</h3>
+<p><strong>兩種做法，二選一：</strong>
+- <strong>A 自己打</strong>：照 <a href="表單題目設計.md">表單題目設計</a> 在 Google 表單一題一題建（約 3–5 分鐘）
+- <strong>B 用 Apps Script 一鍵建</strong>：貼一段程式碼、按「執行」就好（作法見本頁最下方「附錄：GAS 一鍵建表單」，不用看懂程式）</p>
+<p>建好之後，請 Gemini 幫你檢查題目設計：</p>
 <div class="codebox"><button class="copy">複製</button><pre><code class="language-text">我要辦一場校內教師 AI 研習，請幫我設計報名表題目。
 【範圍】只收：姓名、服務學校、電子郵件、職務、餐點（葷／素／不用餐）、是否需要接駁、想問講師的問題。
 【輸出】列成題目清單，標明題型與是否必填。
@@ -112,6 +115,88 @@ footer{margin-top:40px;color:var(--mute);font-size:.82rem;border-top:1px solid v
 </table>
 <blockquote>
 <p>提示：資料裡埋了 <strong>1 筆重複報名、1 筆餐點空白、1 筆信箱格式錯誤</strong>。看看 AI 抓到幾個？</p>
+</blockquote>
+<hr />
+<h2>附錄：GAS 一鍵建表單（選用）</h2>
+<blockquote>
+<p>GAS ＝ Google Apps Script，Google 內建的小程式功能。這裡只是「複製、貼上、按執行」，不用寫程式。</p>
+</blockquote>
+<ol>
+<li>用你的個人 Google 帳號開 <a target="_blank" rel="noopener" href="https://script.new">script.new</a>（會開一個新的程式專案）</li>
+<li>把裡面原本的內容<strong>全選刪除</strong>，貼上下面這段程式碼，按 💾 儲存</li>
+<li>上方函式選單選 createWorkshopForms，按「<strong>執行</strong>」</li>
+<li>第一次會跳出授權視窗 → 選你的帳號 → 進階 → 允許（這是你自己的程式，只會建立表單與試算表）</li>
+<li>看下方「<strong>執行記錄</strong>」，會出現報名表與回饋表的<strong>編輯連結、填寫連結</strong></li>
+</ol>
+<p>⚠️ 這段程式只會「建立表單」，不會寄信，也不收集電子郵件。授權時看到的權限就是建立表單與試算表。</p>
+<div class="codebox"><button class="copy">複製</button><pre><code class="language-javascript">/**
+ * 一鍵建立「單元 1」兩份 Google 表單（練習用，皆為虛構資料）
+ * 使用：script.new → 全選取代 → 儲存 → 執行 createWorkshopForms → 看「執行記錄」
+ * 會建立：A 研習報名（含連結的回覆試算表）、B 會後回饋
+ * 不會收集電子郵件地址的內建選項；不會寄出任何信件。
+ */
+function createWorkshopForms() {
+  // ---------- 表單 A：研習報名 ----------
+  var a = FormApp.create('115 學年度 教師 AI 研習報名（練習用）');
+  a.setDescription('本表單為課程練習，請勿填寫真實個人資料，姓名與信箱請用虛構的。');
+  a.setCollectEmail(false);
+  a.setLimitOneResponsePerUser(false);
+
+  a.addTextItem().setTitle('姓名（可用化名）').setRequired(true);
+  a.addTextItem().setTitle('服務學校（可用虛構校名）').setRequired(true);
+
+  var emailValidation = FormApp.createTextValidation()
+    .requireTextIsEmail()
+    .setHelpText('請輸入電子郵件格式，例如 name@example.com')
+    .build();
+  a.addTextItem()
+    .setTitle('電子郵件（練習用，例如 name@example.com）')
+    .setValidation(emailValidation)
+    .setRequired(true);
+
+  a.addMultipleChoiceItem().setTitle('職務')
+    .setChoiceValues(['導師', '科任教師', '行政教師', '主任', '代理教師'])
+    .setRequired(true);
+  a.addMultipleChoiceItem().setTitle('餐點')
+    .setChoiceValues(['葷食', '素食', '不用餐'])
+    .setRequired(true);
+  a.addMultipleChoiceItem().setTitle('是否需要接駁')
+    .setChoiceValues(['是', '否'])
+    .setRequired(true);
+  a.addParagraphTextItem().setTitle('想問講師的問題').setRequired(false);
+
+  // 建立並連結回覆試算表
+  var ss = SpreadsheetApp.create('研習報名回覆（表單連結）');
+  a.setDestination(FormApp.DestinationType.SPREADSHEET, ss.getId());
+
+  // ---------- 表單 B：會後回饋 ----------
+  var b = FormApp.create('教師 AI 研習 會後回饋（練習用）');
+  b.setDescription('本表單為課程練習，請勿填寫真實個人資料。');
+  b.setCollectEmail(false);
+
+  b.addScaleItem().setTitle('整體滿意度')
+    .setBounds(1, 5).setLabels('不滿意', '非常滿意').setRequired(true);
+  b.addCheckboxItem().setTitle('最有收穫的部分')
+    .setChoiceValues(['報到與開場', '主題一：Gemini 入門與提示詞', '主題二：Workspace 工具串接', '分組演練與抓錯'])
+    .setRequired(false);
+  b.addTextItem().setTitle('回去後最想先用的功能').setRequired(false);
+  b.addParagraphTextItem().setTitle('建議與想補充的').setRequired(false);
+
+  // ---------- 輸出連結 ----------
+  var copyA = a.getEditUrl().replace(/\/edit.*$/, '/copy');
+  var copyB = b.getEditUrl().replace(/\/edit.*$/, '/copy');
+  Logger.log('【A 報名表】編輯：' + a.getEditUrl());
+  Logger.log('【A 報名表】填寫：' + a.getPublishedUrl());
+  Logger.log('【A 報名表】建立副本：' + copyA);
+  Logger.log('【A 回覆試算表】' + ss.getUrl());
+  Logger.log('【B 回饋表】編輯：' + b.getEditUrl());
+  Logger.log('【B 回饋表】填寫：' + b.getPublishedUrl());
+  Logger.log('【B 回饋表】建立副本：' + copyB);
+}
+
+</code></pre></div>
+<blockquote>
+<p>💡 想知道程式在做什麼？把它貼給 Gemini，說「請用國小老師看得懂的話解釋這段程式」。</p>
 </blockquote><footer>本網頁與教材部分內容由生成式 AI 協助產生，經講師審閱｜全程僅使用公開資料與虛構測試素材，不含任何個人資料或機密文書。</footer></div><script>
 document.querySelectorAll('.codebox').forEach(b=>{
   const btn=b.querySelector('.copy'),code=b.querySelector('code');
