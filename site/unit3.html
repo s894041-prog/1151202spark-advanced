@@ -32,6 +32,12 @@ footer{margin-top:40px;color:var(--mute);font-size:.82rem;border-top:1px solid v
 </blockquote>
 <h2>一樣只用一個視窗：Gemini 主頁</h2>
 <p>新聞稿、簡報大綱、短片腳本，都在同一個 Gemini 對話裡交辦。<strong>簡報與 Vids 是把成果「做出來、檢查」的地方</strong>；相簿是挑照片的地方。</p>
+<h2>三個小習慣（對話一長，Gemini 會搞混，所以）</h2>
+<ol>
+<li><strong>數字先確認、再貼進指令</strong>：要 Gemini 寫成品時，把你檢查過的數字直接貼在指令裡，不要叫它「用上面的數字」。</li>
+<li><strong>成品出來就馬上複製到文件</strong>：點回答底下的「複製」，貼進對應的文件；不要把成品留在對話裡。<strong>不要用右上角「將聊天轉換為…」</strong>，那會帶出整串對話。</li>
+<li><strong>每個單元開一個新對話</strong>，不要三個單元共用一串。</li>
+</ol>
 <h2>資料流地圖</h2>
 <div class="codebox"><button class="copy">複製</button><pre><code class="language-text">活動紀錄（文件）→ Gemini 新聞稿 → 簡報 → Vids 短片 → Gmail 分享草稿；相簿挑照片接進簡報與 Vids
 </code></pre></div>
@@ -39,12 +45,12 @@ footer{margin-top:40px;color:var(--mute);font-size:.82rem;border-top:1px solid v
 <ol>
 <li>建立副本：<strong>活動紀錄與新聞稿素材（文件）</strong>、<strong>成果簡報範本（簡報）</strong></li>
 <li>開 <a target="_blank" rel="noopener" href="https://gemini.google.com">gemini.google.com</a>，按「新對話」</li>
-<li>打 <code>@</code> 確認有 Google 文件、雲端硬碟選項；沒有的話把文件內容複製貼進對話框</li>
+<li>輸入框左邊有一個「＋」，點開看有沒有「從雲端硬碟新增」。<strong>沒有也沒關係：全程都可以用複製貼上</strong>（素材是假資料，貼進去沒問題）</li>
 </ol>
 <hr />
 <h2>分步跟做（同一個 Gemini 對話）</h2>
 <h3>步驟 1｜新聞稿（10 分）</h3>
-<p>打 <code>@</code> 選「活動紀錄」副本，再貼上：</p>
+<p>先把活動紀錄交給 Gemini（「＋」→「從雲端硬碟新增」選活動紀錄副本；或到文件 Ctrl+A、Ctrl+C，貼進對話框，前面加「以下是活動紀錄：」），再貼上：</p>
 <div class="codebox"><button class="copy">複製</button><pre><code class="language-text">請依照這份活動紀錄，完成最下方「新聞稿框架」的每一欄，語氣客觀、不誇大，全文 300 字內。
 【煞車】只能用紀錄裡有的數字；如果紀錄有前後矛盾的地方，請先列出來問我，不要自己挑一個。
 </code></pre></div>
@@ -74,7 +80,7 @@ footer{margin-top:40px;color:var(--mute);font-size:.82rem;border-top:1px solid v
 <p>備案：貼到 Gmail 存成草稿。⚠️ <strong>只存草稿</strong>；分享連結權限設為「檢視者」，不要開放編輯。</p>
 <hr />
 <h2>一次跑：合成一句話（5 分）</h2>
-<p>開<strong>新的 Gemini 對話</strong>，<code>@</code> 選活動紀錄副本：</p>
+<p>開<strong>新的 Gemini 對話</strong>，先交給它活動紀錄（同步驟 1），再貼上：</p>
 <div class="codebox"><button class="copy">複製</button><pre><code class="language-text">【觸發時機】立即執行一次
 【任務範圍】讀取這份活動紀錄。
 【輸出格式】1. 一則 300 字內的新聞稿。2. 6 頁成果簡報的每頁標題與重點。3. 60 秒短片旁白腳本。

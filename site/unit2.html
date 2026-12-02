@@ -32,6 +32,12 @@ footer{margin-top:40px;color:var(--mute);font-size:.82rem;border-top:1px solid v
 </blockquote>
 <h2>還是只用一個視窗：Gemini 主頁</h2>
 <p>同一個 Gemini 對話裡一句一句交辦。<strong>地圖、試算表、文件是看成果與檢查的地方</strong>；只有「我的地圖」需要你自己在 Google 地圖動手標點（Gemini 沒辦法替你畫）。</p>
+<h2>三個小習慣（對話一長，Gemini 會搞混，所以）</h2>
+<ol>
+<li><strong>數字先確認、再貼進指令</strong>：要 Gemini 寫成品時，把你檢查過的數字直接貼在指令裡，不要叫它「用上面的數字」。</li>
+<li><strong>成品出來就馬上複製到文件</strong>：點回答底下的「複製」，貼進對應的文件；不要把成品留在對話裡。<strong>不要用右上角「將聊天轉換為…」</strong>，那會帶出整串對話。</li>
+<li><strong>每個單元開一個新對話</strong>，不要三個單元共用一串。</li>
+</ol>
 <h2>資料流地圖</h2>
 <div class="codebox"><button class="copy">複製</button><pre><code class="language-text">Gemini（構思）→ 我的地圖（路線）→ 預算表（試算表）→ 企劃書（文件）→ 家長調查／詢價信（草稿）
 </code></pre></div>
@@ -39,7 +45,7 @@ footer{margin-top:40px;color:var(--mute);font-size:.82rem;border-top:1px solid v
 <ol>
 <li>建立副本：<strong>校外教學預算表（試算表）</strong>、<strong>校外教學企劃書範本（文件）</strong></li>
 <li>開 <a target="_blank" rel="noopener" href="https://gemini.google.com">gemini.google.com</a>，按「新對話」</li>
-<li>打 <code>@</code> 確認有 Google 地圖、試算表、文件、Gmail 選項；沒有的話每個指令都有備案</li>
+<li>輸入框左邊有一個「＋」，點開看有沒有「從雲端硬碟新增」。<strong>沒有也沒關係：全程都可以用複製貼上</strong>（素材是假資料，貼進去沒問題）</li>
 </ol>
 <hr />
 <h2>分步跟做（同一個 Gemini 對話）</h2>
@@ -49,32 +55,30 @@ footer{margin-top:40px;color:var(--mute);font-size:.82rem;border-top:1px solid v
 【煞車】票價、開放時間、預約規定你不確定的請寫「待查證」，不要編造。
 </code></pre></div>
 <p>🔍 <strong>抓錯</strong>：選一個候選，到它的<strong>官方網站</strong>查票價、開放日與團體預約規定，和 Gemini 講的比一比。</p>
-<h3>步驟 2｜車程與路線（5 分）</h3>
-<div class="codebox"><button class="copy">複製</button><pre><code class="language-text">請用 Google 地圖查：從（你的學校或「臺中火車站」當作練習起點）到我選的場館，開車大約多久、多遠？並列出一個鄰近的雨天備案室內地點。
+<h3>步驟 2｜讓 Gemini 產生路線地圖，再核對（12 分）</h3>
+<div class="codebox"><button class="copy">複製</button><pre><code class="language-text">請幫我做一份半日校外教學的路線地圖：起點是「臺中火車站」（練習用），主行程是我選的場館，另外加一個鄰近的雨天室內備案。
+請列出：開車大約多久、多遠？雨天備案是哪裡、能不能接待團體？
+【煞車】時間距離是估算，場館是否開放、能否接待團體不確定請寫「待查證」。
 </code></pre></div>
-<p>備案：自己到 Google 地圖查路線與時間。
-🔍 <strong>檢查</strong>：到 Google 地圖輸入同樣起訖點，時間和距離對得上嗎？</p>
-<h3>步驟 3｜做一張「我的地圖」（8 分，這步要自己動手）</h3>
-<ol>
-<li>Google 地圖 → 左上選單 → <strong>你的地點 → 地圖 → 建立地圖</strong></li>
-<li>加入：學校、場館、午餐點、雨天備案點（用不同圖層或顏色區分）</li>
-<li>加入路線（學校 → 場館）</li>
-<li>右上分享：不要選「任何人可編輯」，複製連結備用
-⚠️ 只標公共場所，<strong>不標任何學生或同事住家</strong>。</li>
-</ol>
-<h3>步驟 4｜預算表（8 分）</h3>
-<p>打開預算表副本，在 Gemini 打 <code>@</code> 選它：</p>
+<p>Gemini 可能直接給你一張互動地圖頁面，這很方便，但<strong>它是草稿，不是 Google 的「我的地圖」檔案</strong>。</p>
+<p>🔍 <strong>一定要核對（抓錯重點）</strong>：
+- 到 <a target="_blank" rel="noopener" href="https://www.google.com/maps">Google 地圖</a> 輸入同樣的起點與終點，時間和距離對得上嗎？
+- 雨天備案那個場館<strong>真的存在嗎？</strong>官網查得到嗎？有開放團體參觀嗎？（AI 常編出聽起來合理的場館）
+- ⚠️ 練習請用「臺中火車站」這類公開地點，<strong>不要放真實的學校位置</strong>。</p>
+<p><strong>選用：做一份可分享的「我的地圖」</strong>（想要連結給別人看才做）
+Google 地圖 → 左上選單 → <strong>你的地點 → 地圖 → 建立地圖</strong>，加入起點、場館、備案點與路線；右上分享<strong>不要選「任何人可編輯」</strong>。只標公共場所，<strong>不標學生或同事住家</strong>。</p>
+<h3>步驟 3｜預算表（8 分）</h3>
+<p>打開預算表副本，把表格交給 Gemini（「＋」→「從雲端硬碟新增」，或 Ctrl+A、Ctrl+C 複製貼上）：</p>
 <div class="codebox"><button class="copy">複製</button><pre><code class="language-text">請讀這份校外教學預算表，檢查公式是否正確。再算一個備案：遊覽車價格漲 10%、學生人數改為 32 人，每位學生分攤變多少？請說明你改了哪些數字。
 </code></pre></div>
-<p>備案：Ctrl+A、Ctrl+C 複製表格貼進對話框。
-🔍 <strong>去試算表檢查</strong>：自己把學生人數改成 32、遊覽車改 13200，總計和每人分攤對得上嗎？旅平險有沒有算到老師？</p>
-<h3>步驟 5｜企劃書（8 分）</h3>
+<p>🔍 <strong>去試算表檢查</strong>：自己把學生人數改成 32、遊覽車改 13200，總計和每人分攤對得上嗎？旅平險有沒有算到老師？</p>
+<h3>步驟 4｜企劃書（8 分）</h3>
 <div class="codebox"><button class="copy">複製</button><pre><code class="language-text">請寫一份校外教學企劃書，結構：活動目的、日期對象與人數、行程表、路線地圖、經費概算、安全與雨天備案、家長意願調查、查證紀錄。
-資料：日期 115 年 1 月 15 日；四年級學生 28 人、教師 4 人；場館：（貼上你選的場館）；預算：（貼上預算總計與每人分攤）。
+資料：日期 115 年 1 月 15 日；四年級學生 28 人、教師 4 人；場館：（貼上你選的場館）；預算：總計＿＿元、每位學生分攤＿＿元（填入步驟 3 你核對過的數字）。
 【煞車】沒給的資訊標「待補」；價格請寫「以場館官網及電話確認為準」。
 </code></pre></div>
 <p>把結果貼進<strong>企劃書範本副本</strong>，地圖連結貼上，並填好最後的「查證紀錄」表。</p>
-<h3>步驟 6｜家長調查與詢價信草稿（5 分）</h3>
+<h3>步驟 5｜家長調查與詢價信草稿（5 分）</h3>
 <div class="codebox"><button class="copy">複製</button><pre><code class="language-text">幫我設計一份給家長的校外教學「意願調查」題目（是否同意參加、特殊飲食需求只問類別不問診斷）。
 再寫一封詢價信草稿給場館團體預約窗口：預計日期、人數級距、半日行程、請提供團體票價與預約方式。信件請直接建成 Gmail 草稿。
 </code></pre></div>
